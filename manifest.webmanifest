@@ -1,0 +1,63 @@
+{
+ "id": "./",
+ "name": "Handplanung",
+ "short_name": "Handplanung",
+ "lang": "de",
+ "dir": "ltr",
+ "description": "Lüftungsleitungen, KSD und Bauteile auf PDF- und Bildplänen einzeichnen, messen und exportieren.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#D9DFE4",
+ "theme_color": "#F5F6F7",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/pdf": [
+     ".pdf"
+    ],
+    "image/png": [
+     ".png"
+    ],
+    "image/jpeg": [
+     ".jpg",
+     ".jpeg"
+    ],
+    "application/x-handplanung": [
+     ".handplanung"
+    ]
+   },
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "auto"
+ }
+}
