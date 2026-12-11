@@ -215,6 +215,118 @@
   @media (max-width:1200px){ .tool{font-size:9px;min-width:0;padding:4px 1px} .tool .ico svg.i{width:21px;height:21px} .tool .sample{width:22px} .rtools .btn.icon{width:28px} }
   @media (max-width:1100px){ .tool{font-size:8.5px;padding:4px 0} .tool .ico svg.i{width:19px;height:19px} .tool .sample{width:20px} .rtools .btn.icon,.rtools .btn{width:26px;padding:0;justify-content:center} }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+  /* ---------- Projekte-Manager (wie JoCAD 26) ---------- */
+  .pmOv{position:fixed;inset:0;z-index:180;background:rgba(15,20,25,.42);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
+  .pm{--pmNavy:#1D252C;width:min(1120px,96vw);height:min(740px,92vh);display:grid;grid-template-columns:236px minmax(0,1fr);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(15,20,25,.35);font-family:var(--font)}
+  :root.dark .pm{--pmNavy:#11151A}
+  .pm button,.pmAsk button,.pmMenu button{font-family:inherit}
+  .pm button,.pmAsk button{height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer}
+  .pm button:hover:not(:disabled),.pmAsk button:hover{background:var(--hover)}
+  .pm input,.pm select,.pmAsk input{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 10px;outline:none}
+  .pm input:focus,.pm select:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 18%,transparent)}
+  .pmSide{background:var(--pmNavy);color:#E2E8EE;padding:18px 14px;display:flex;flex-direction:column;gap:8px;min-height:0}
+  .pmBrand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;color:#fff;margin:2px 4px 10px}
+  .pmBrand i{width:7px;height:22px;border-radius:4px;background:var(--brand)}
+  .pm .pmSide button{height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:500;text-align:left;padding:0 12px}
+  .pm .pmSide button:hover:not(:disabled){background:rgba(255,255,255,.13)}
+  .pm .pmSide button:disabled{opacity:.45;cursor:default}
+  .pm .pmSide .pmNew{background:#fff;color:var(--pmNavy);border-color:#fff;height:40px;display:flex;align-items:center;gap:8px;font-weight:600}
+  .pm .pmSide .pmNew span{font-size:19px;font-weight:500;line-height:1}
+  .pm .pmSide .pmNew:hover{background:#EEF1F4!important}
+  .pmSec{margin:14px 4px 2px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#9AA6B2}
+  .pmDir{font-size:12px;line-height:1.35;color:#fff;background:rgba(0,0,0,.2);border-radius:7px;padding:8px 10px;word-break:break-all;max-height:62px;overflow:hidden}
+  .pmDir.none{color:#9AA6B2;font-style:italic}
+  .pmDirBtns{display:flex;gap:6px}.pmDirBtns button:first-child{flex:1}
+  .pmRecent{display:flex;flex-direction:column;gap:2px;overflow:auto;min-height:0;flex:1}
+  .pm .pmSide .pmRecItem{height:auto;border:0;background:transparent;padding:6px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;max-width:100%}
+  .pmRecItem span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pmRecItem small{font-size:11px;color:#9AA6B2;font-weight:400}
+  .pm .pmSide .pmRecItem.cur{background:rgba(255,255,255,.12)}
+  .pmMuted{font-size:12px;color:#9AA6B2;padding:4px 8px}
+  .pmSideFoot{font-size:11px;color:#9AA6B2;padding:8px 4px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .pmMain{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .pmBar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .pmTabs{display:flex;background:var(--soft);border-radius:9px;padding:3px;margin-right:4px}
+  .pm .pmTabs button{height:30px;border:0;background:transparent;border-radius:7px;padding:0 12px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .pm .pmTabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(15,20,25,.15)}
+  .pmSearch{flex:1;position:relative;min-width:120px}
+  .pmSearch svg{position:absolute;left:10px;top:50%;width:15px;height:15px;margin-top:-7.5px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+  .pm .pmSearch input{width:100%;height:34px;padding-left:32px;box-sizing:border-box}
+  .pm .pmSort{height:34px;min-width:150px}
+  .pmView{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .pm .pmView button{width:34px;height:32px;border:0;border-radius:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0}
+  .pm .pmView button.on{background:var(--selbg);color:var(--focus)}
+  .pmView svg,.pmIcoBtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .pm .pmIcoBtn{width:34px;padding:0;display:flex;align-items:center;justify-content:center}
+  .pm .pmX{width:34px;height:34px;padding:0;border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted)}
+  .pm .pmX:hover{color:var(--ink);background:var(--hover)}
+  .pmBody{flex:1;overflow:auto;padding:16px;min-height:0}
+  .pmGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .pmCard{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--surface);transition:border-color .12s,box-shadow .12s;outline:none}
+  .pmCard:hover{border-color:color-mix(in srgb,var(--focus) 45%,var(--line));box-shadow:0 4px 14px rgba(15,20,25,.08)}
+  .pmCard.on{border-color:var(--focus);box-shadow:0 0 0 2px color-mix(in srgb,var(--focus) 35%,transparent)}
+  .pmCard.bad{opacity:.55}
+  .pmTh{position:relative;aspect-ratio:3/2;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .pmTh img{width:100%;height:100%;object-fit:contain;display:block}
+  :root.dark .pmTh img{filter:invert(1) hue-rotate(180deg)}
+  :root.dark .pmTh{background:#000}
+  .pmPh{width:46%;fill:none;stroke:#C5CDD5;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .pmBadge{position:absolute;left:8px;top:8px;background:var(--focus);color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:20px}
+  .pmMeta{padding:9px 11px 10px}
+  .pmName{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:22px}
+  .pmName em{font-style:normal;font-weight:500;color:var(--muted);font-size:12px;margin-left:3px}
+  .pmInfo,.pmDate,.pmSize{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pmSize{display:none}
+  .pm .pmMore{position:absolute;right:6px;bottom:22px;width:26px;height:26px;border:0;background:transparent;color:var(--muted);font-size:17px;line-height:1;border-radius:6px;padding:0;opacity:0}
+  .pmCard:hover .pmMore,.pmCard.on .pmMore{opacity:1}.pm .pmMore:hover{background:var(--hover);color:var(--ink)}
+  .listView .pmGrid{display:flex;flex-direction:column;gap:2px}
+  .listView .pmCard{display:grid;grid-template-columns:64px minmax(0,1fr) 30px;border-color:transparent;border-radius:8px}
+  .listView .pmCard:hover{box-shadow:none;background:var(--hover)}
+  .listView .pmCard.on{background:var(--selbg);box-shadow:none}
+  .listView .pmTh{aspect-ratio:auto;height:42px;margin:4px;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+  .listView .pmBadge{display:none}
+  .listView .pmMeta{display:grid;grid-template-columns:minmax(0,1fr) 180px 150px 80px;align-items:center;gap:8px;padding:0 6px 0 8px}
+  .listView .pmInfo,.listView .pmDate,.listView .pmSize{display:block;margin:0}.listView .pmSize{text-align:right}
+  .listView .pm .pmMore,.listView .pmMore{position:static;grid-column:3;opacity:1;justify-self:end;align-self:center}
+  .pmListHead{display:grid;grid-template-columns:65px minmax(0,1fr) 180px 150px 80px 29px;gap:8px;font-size:12px;font-weight:600;color:var(--muted);padding:0 0 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .pmListHead span:nth-child(5){text-align:right}
+  .pmNotice{max-width:460px;margin:9% auto 0;text-align:center;color:var(--ink)}
+  .pmNotice.small{margin-top:12%}
+  .pmNotice svg{width:56px;height:56px;fill:none;stroke:var(--focus);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+  .pmNotice h3{margin:4px 0 8px;font-size:18px;font-weight:600}
+  .pmNotice p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.5}
+  .pmNotice div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .pm .pmNotice button{height:38px;padding:0 16px}
+  .pmFoot{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+  .pm .pmFoot>button{height:36px;padding:0 18px}
+  .pmStat{flex:1;font-size:12.5px;color:var(--muted)}
+  .pmSaveRow{display:none;align-items:center;gap:10px;flex:1}
+  .saveMode .pmSaveRow{display:flex}.saveMode .pmStat{display:none}
+  .pmSaveRow label{font-size:13px;font-weight:600;color:var(--muted)}
+  .pmNameIn{flex:1;max-width:420px;display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+  .pmNameIn:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 18%,transparent)}
+  .pm .pmNameIn input{flex:1;border:0;box-shadow:none!important;height:34px;background:transparent}
+  .pmNameIn span,.pmAskIn span{padding:0 10px;color:var(--muted);font-size:13px}
+  .pm button.primary,.pmAsk button.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+  .pm button.primary:hover:not(:disabled),.pmAsk button.primary:hover{background:var(--primary);filter:brightness(1.15)}
+  .pm button.primary:disabled{opacity:.45;cursor:default}
+  .pmMenu{position:fixed;z-index:185;min-width:210px;padding:4px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;box-shadow:0 12px 30px rgba(15,20,25,.25)}
+  .pmMenu button{display:block;width:100%;height:30px;border:0;background:transparent;text-align:left;padding:0 10px;border-radius:6px;font-size:13.5px;cursor:pointer;color:inherit}
+  .pmMenu button:hover{background:var(--hover)}
+  .pmMenu button.danger{color:var(--danger)}.pmMenu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+  .pmAskOv{position:fixed;inset:0;z-index:190;background:rgba(15,20,25,.38);display:flex;align-items:center;justify-content:center;padding:20px}
+  .pmAsk{width:min(460px,94vw);display:flex;gap:14px;padding:20px 20px 16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(15,20,25,.35);font-family:var(--font)}
+  .pmAskIco{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;background:var(--selbg);color:var(--focus)}
+  .pmAskIco.warn{background:rgba(245,158,11,.16);color:#D97706}
+  .pmAskC{flex:1;min-width:0}
+  .pmAskT{font-size:16px;font-weight:600;line-height:1.35}
+  .pmAskX{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .pmAskIn{display:flex;align-items:center;margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+  .pmAsk .pmAskIn input{flex:1;border:0;height:36px;background:transparent}
+  .pmAskB{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+  .pmAsk .pmAskB button.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+  .pmToast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:300;background:var(--primary);color:var(--on-primary);padding:9px 16px;border-radius:9px;font:500 13.5px var(--font);box-shadow:0 10px 30px rgba(15,20,25,.3);transition:opacity .35s}
+  .pmToast.out{opacity:0}
+  @media (max-width:760px){.pm{grid-template-columns:1fr}.pmSide{display:none}.pmSort{display:none}}
 </style>
 </head>
 <body>
@@ -2112,8 +2224,25 @@ const projectTypes=[{description:'Handplanung-Projekt',accept:{'application/json
 const safeBase=n=>String(n||'Handplanung').replace(/\.(pdf|png|jpe?g|handplanung|json)$/i,'').replace(/[\/\\:*?"<>|#&']+/g,'_').trim()||'Handplanung';
 function bytesToB64(bytes){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(',')[1]||''); fr.onerror=()=>rej(fr.error); fr.readAsDataURL(new Blob([bytes])); }); }
 function b64ToBytes(b64){ const bin=atob(b64), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
+// Vorschaubild der aktuellen Seite mit Markierungen für den Projekte-Manager
+function projectThumb(){
+  try{
+    if(!S.src||!R.base||!(S.vw>0&&S.vh>0)) return null;
+    const W=480, H=320, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+    x.fillStyle='#fff'; x.fillRect(0,0,W,H);
+    const k=Math.min(W/S.vw,H/S.vh), ox=(W-S.vw*k)/2, oy=(H-S.vh*k)/2;
+    x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; x.drawImage(R.base.canvas,ox,oy,S.vw*k,S.vh*k);
+    x.setTransform(k,0,0,k,ox,oy); const n=S.page, raw=canvasPen(x);
+    withPageScale(n,()=>{
+      // Linien im kleinen Vorschaubild kräftiger zeichnen, damit sie sichtbar bleiben
+      const f=Math.max(1,1.8/(1.65*LW()*k)), thick=st=>st&&typeof st==='object'&&st.width!=null?{...st,width:st.width*f,dash:st.dash&&st.dash.map(v=>v*f)}:st;
+      const pen={}; for(const key of Object.keys(raw)) pen[key]=typeof raw[key]==='function'?(...args)=>raw[key](...args.map(thick)):raw[key]; S.erasers.filter(e=>e.page===n).forEach(e=>paintEraser(pen,e)); S.paths.filter(p=>p.page===n).forEach(p=>paintPath(pen,p)); S.objects.filter(o=>o.page===n).forEach(o=>paintObj(pen,o)); });
+    return c.toDataURL('image/jpeg',.8);
+  }catch(e){ console.warn('Vorschaubild',e); return null; }
+}
 async function projectBlob(){
   const data={app:'Handplanung',format:PROJECT_FORMAT,saved:new Date().toISOString(),
+    thumb:projectThumb()||undefined, info:{drawing:S.src.name,pages:S.src.pageCount},     // vorne, damit der Manager nur den Dateianfang lesen muss
     source:{type:S.src.type,name:S.src.name,data:await bytesToB64(S.src.bytes)},
     scale:S.globalScale,perPageScale:S.perPageScale,pageScales:S.pageScales,page:S.page,paths:S.paths,objects:S.objects,erasers:S.erasers,ids:S.ids,
     pageNames:S.pageNames,origins:S.origins,overlays:S.overlays,
@@ -2121,10 +2250,11 @@ async function projectBlob(){
   return new Blob([JSON.stringify(data)],{type:'application/json'});
 }
 // Speichern: schreibt in Chrome/Edge direkt in die zuletzt gewählte Datei, sonst als Download. saveAs = immer neu fragen.
-async function saveProject(saveAs=false){
+async function saveProject(saveAs=false,asFile=false){
   if(!S.src) return false;
   if(S.current) finishPath(); if(S.move) cancelMove(); if(S.paste) cancelPaste(true);
   let handle=saveAs?null:(S.project&&S.project.handle)||null, name=S.project?S.project.name:safeBase(S.src.name)+PROJECT_EXT;
+  if(!handle&&!asFile&&pmFsaOk()) return await openProjectManager('save');      // mit Ordnerzugriff: Speichern unter im Projekte-Manager
   if(!handle&&typeof window.showSaveFilePicker==='function'){
     try{ handle=await window.showSaveFilePicker({suggestedName:name,types:projectTypes}); }
     catch(e){ if(e&&e.name==='AbortError') return false; handle=null; }      // nicht möglich → Download
@@ -2134,23 +2264,217 @@ async function saveProject(saveAs=false){
     const blob=await projectBlob();
     if(handle){ const w=await handle.createWritable(); await w.write(blob); await w.close(); name=handle.name; }
     else download(blob,name);
-    S.project={name,handle}; S.dirty=false; toast('Projekt gespeichert: '+name); return true;
+    S.project={name,handle,where:handle&&S.project&&S.project.handle===handle?S.project.where:null}; S.dirty=false; toast('Projekt gespeichert: '+name); return true;
   }catch(err){ console.error(err); toast('Speichern fehlgeschlagen: '+err.message,'warn'); return false; }
   finally{ setBusy(null); requestUI('top'); }
 }
-async function pickProject(){
+/* ---------- Projekte-Manager (wie JoCAD 26): Projektordner mit direktem Dateizugriff ---------- */
+const PM_EXT=/\.(handplanung|json)$/i;
+let pmBackend=null, pmFsaPending=null, pmOpenState=null;
+const pmLS={get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch{ return d; } },set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} }};
+function pmIdb(){ return new Promise((res,rej)=>{ try{ const r=indexedDB.open('handplanung',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); }
+async function pmIdbGet(k){ try{ const db=await pmIdb(); return await new Promise(res=>{ const q=db.transaction('kv').objectStore('kv').get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>res(null); }); }catch{ return null; } }
+async function pmIdbSet(k,v){ try{ const db=await pmIdb(); await new Promise(res=>{ const t=db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=res; t.onerror=res; }); }catch{} }
+function pmFsaBackend(h){ return {kind:'fsa',key:'fsa:'+h.name,label:h.name,handle:h,
+  async list(){ const out=[]; for await(const [name,fh] of h.entries()){ if(fh.kind!=='file'||!PM_EXT.test(name)||name.startsWith('.')) continue; try{ const f=await fh.getFile(); out.push({name,mtime:f.lastModified,size:f.size}); }catch{} } return out; },
+  file:n=>h.getFileHandle(n),
+  async head(n,len=400000){ return (await (await h.getFileHandle(n)).getFile()).slice(0,len).text(); },   // Anfang reicht für Vorschaubild und Angaben
+  async read(n){ return (await (await h.getFileHandle(n)).getFile()).text(); },
+  async write(n,data){ const fh=await h.getFileHandle(n,{create:true}), w=await fh.createWritable(); await w.write(data); await w.close(); return fh; },
+  async exists(n){ try{ await h.getFileHandle(n); return true; }catch{ return false; } },
+  async rename(a,b){ const fh=await h.getFileHandle(a); if(typeof fh.move==='function'){ try{ await fh.move(b); return fh; }catch{} } const f=await fh.getFile(), nh=await this.write(b,f); await h.removeEntry(a); return nh; },
+  async copy(a,b){ const f=await (await h.getFileHandle(a)).getFile(); await this.write(b,f); },
+  async remove(n){ await h.removeEntry(n); } }; }
+const pmFsaOk=()=>typeof window.showDirectoryPicker==='function'&&(()=>{ try{ return window.self===window.top; }catch{ return false; } })();
+/* Zustand der Ablage: 'ready' | 'perm' (Erlaubnis nötig) | 'nodir' | 'none' (kein Ordnerzugriff möglich) */
+async function pmStatus(){
+  if(!pmFsaOk()) return {s:'none'};
+  if(pmBackend) return {s:'ready'};
+  const h=pmFsaPending||await pmIdbGet('projectDir'); if(!h) return {s:'nodir'};
+  pmFsaPending=h; let q='prompt'; try{ q=await h.queryPermission({mode:'readwrite'}); }catch{}
+  if(q==='granted'){ pmBackend=pmFsaBackend(h); pmFsaPending=null; return {s:'ready'}; }
+  return {s:'perm',name:h.name};
+}
+async function pmPickFolder(){
+  try{ const h=await window.showDirectoryPicker({id:'handplanung-projekte',mode:'readwrite'}); pmBackend=pmFsaBackend(h); pmFsaPending=null; await pmIdbSet('projectDir',h); return true; }
+  catch{ return false; }
+}
+async function pmRequestPerm(){
+  if(!pmFsaPending) return false;
+  try{ if(await pmFsaPending.requestPermission({mode:'readwrite'})==='granted'){ pmBackend=pmFsaBackend(pmFsaPending); pmFsaPending=null; return true; } }catch{}
+  return false;
+}
+function pmRecentAdd(name){ if(!pmBackend) return; const r=pmLS.get('hp.recent',[]).filter(x=>!(x.key===pmBackend.key&&x.name===name)); r.unshift({key:pmBackend.key,label:pmBackend.label,name,t:Date.now()}); pmLS.set('hp.recent',r.slice(0,12)); }
+const pmBase=n=>String(n||'').replace(PM_EXT,'');
+function pmCleanName(n){ n=String(n||'').trim().replace(PM_EXT,'').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim(); return n?n+PROJECT_EXT:''; }
+function pmFmtDate(ms){ try{ return new Date(ms).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch{ return ''; } }
+const pmFmtSize=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(b<10240?1:0).replace('.',',')+' KB':(b/1048576).toFixed(1).replace('.',',')+' MB';
+const pmCurIs=name=>!!(S.project&&pmBackend&&S.project.where===pmBackend.key&&S.project.name===name);
+function pmAsk(o){ return new Promise(res=>{
+  const ov=document.createElement('div'); ov.className='pmAskOv';
+  ov.innerHTML=`<div class="pmAsk" role="dialog" aria-modal="true">${o.icon?`<div class="pmAskIco ${o.icon}">${o.icon==='warn'?'!':'?'}</div>`:''}<div class="pmAskC"><div class="pmAskT">${esc(o.title)}</div>${o.text?`<div class="pmAskX">${esc(o.text)}</div>`:''}${o.input!=null?`<div class="pmAskIn"><input type="text" value="${esc(o.input)}" spellcheck="false">${o.suffix?`<span>${esc(o.suffix)}</span>`:''}</div>`:''}<div class="pmAskB">${o.buttons.map(b=>`<button type="button" data-k="${b.k}" class="${b.cls||''}">${esc(b.label)}</button>`).join('')}</div></div></div>`;
+  document.body.appendChild(ov); const inp=ov.querySelector('input'), def=o.buttons.find(b=>b.def)||o.buttons[0];
+  const fin=k=>{ removeEventListener('keydown',kd,true); ov.remove(); res({k,v:inp?inp.value:null}); };
+  const kd=e=>{ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); fin('cancel'); } else if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); fin(def.k); } else if(!(inp&&e.target===inp)) e.stopPropagation(); };
+  addEventListener('keydown',kd,true);
+  ov.onclick=e=>{ const b=e.target.closest('[data-k]'); if(b) fin(b.dataset.k); };
+  setTimeout(()=>{ if(inp){ inp.focus(); inp.select(); } else { const b=ov.querySelector(`[data-k="${def.k}"]`); if(b) b.focus(); } },0);
+}); }
+const pmWarn=(title,text)=>pmAsk({title,text,icon:'warn',buttons:[{k:'ok',label:'OK',cls:'primary'}]});
+function pmToast(t){ const d=document.createElement('div'); d.className='pmToast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.classList.add('out'),2600); setTimeout(()=>d.remove(),3000); }
+// Speichert das aktuelle Projekt unter diesem Namen in den Projektordner
+async function pmWriteCurrent(name){
+  if(S.current) finishPath(); if(S.move) cancelMove(); if(S.paste) cancelPaste(true);
+  const fh=await pmBackend.write(name,await projectBlob());
+  S.project={name,handle:fh,where:pmBackend.key}; S.dirty=false; pmRecentAdd(name); requestUI('top'); pmToast('Gespeichert: '+pmBase(name)); return true;
+}
+// Rückfrage bei ungespeicherten Änderungen innerhalb des Managers: true = weitermachen
+async function pmConfirmDiscard(what){
+  if(!S.dirty||!S.src) return true;
+  const cur=S.project?pmBase(S.project.name):safeBase(S.src.name);
+  const r=await pmAsk({title:`Änderungen an „${cur}“ speichern?`,text:what+' – ungespeicherte Änderungen gehen sonst verloren.',icon:'warn',
+    buttons:[{k:'save',label:'Speichern',cls:'primary',def:true},{k:'discard',label:'Nicht speichern'},{k:'cancel',label:'Abbrechen'}]});
+  if(r.k==='cancel') return false; if(r.k==='discard') return true;
+  if(S.project&&S.project.handle) return await saveProject();
+  if(!pmBackend) return false;
+  const a=await pmAsk({title:'Projekt speichern',text:'Name im Projektordner „'+pmBackend.label+'“:',input:cur,suffix:PROJECT_EXT,buttons:[{k:'ok',label:'Speichern',cls:'primary',def:true},{k:'cancel',label:'Abbrechen'}]});
+  const n=a.k==='ok'&&pmCleanName(a.v); if(!n) return false;
+  if(await pmBackend.exists(n)){ const q=await pmAsk({title:`„${pmBase(n)}“ ersetzen?`,text:'Im Projektordner gibt es bereits ein Projekt mit diesem Namen.',icon:'warn',buttons:[{k:'ok',label:'Ersetzen',cls:'danger',def:true},{k:'cancel',label:'Abbrechen'}]}); if(q.k!=='ok') return false; }
+  try{ return await pmWriteCurrent(n); }catch(e){ await pmWarn('Speichern fehlgeschlagen',String(e&&e.message||e)); return false; }
+}
+function openProjectManager(mode='open'){ return new Promise(resolve=>{
+  if(pmOpenState){ pmOpenState.setMode(mode); return resolve(false); }
+  let st0=null, files=[], sel=null, view=pmLS.get('hp.pmView','grid'), sort=pmLS.get('hp.pmSort','date'), q='', busy=false;
+  const thumbs=new Map(), ov=document.createElement('div'); ov.className='pmOv';
+  const folderIco='<svg viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/></svg>';
+  ov.innerHTML=`<div class="pm" role="dialog" aria-modal="true" aria-label="Projekte"><aside class="pmSide"><div class="pmBrand"><i></i>Projekte</div>
+    <button type="button" class="pmNew" data-a="new"><span>+</span>Neue Zeichnung laden …</button><button type="button" data-a="import">Projektdatei öffnen …</button>
+    <div class="pmSec">Projektordner</div><div class="pmDir"></div><div class="pmDirBtns"><button type="button" data-a="pick">Ordner wählen …</button></div>
+    <div class="pmSec">Zuletzt geöffnet</div><div class="pmRecent"></div><div class="pmSideFoot"></div></aside>
+    <main class="pmMain"><div class="pmBar"><div class="pmTabs"><button type="button" data-m="open">Öffnen</button><button type="button" data-m="save">Speichern unter</button></div>
+    <div class="pmSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="text" placeholder="Projekte durchsuchen" spellcheck="false"></div>
+    <select class="pmSort" title="Sortierung"><option value="date">Zuletzt geändert</option><option value="name">Name A–Z</option><option value="size">Größe</option></select>
+    <div class="pmView"><button type="button" data-v="grid" title="Kacheln"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg></button><button type="button" data-v="list" title="Liste"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button></div>
+    <button type="button" class="pmIcoBtn" data-a="refresh" title="Aktualisieren"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><button type="button" class="pmX" data-a="close" title="Schließen (Esc)">×</button></div>
+    <div class="pmBody"></div>
+    <div class="pmFoot"><div class="pmSaveRow"><label>Dateiname</label><div class="pmNameIn"><input type="text" spellcheck="false"><span>${PROJECT_EXT}</span></div></div><div class="pmStat"></div><button type="button" data-a="close">Abbrechen</button><button type="button" class="primary pmGo" data-a="go">Öffnen</button></div></main></div>`;
+  document.body.appendChild(ov);
+  const $q=c=>ov.querySelector(c), body=$q('.pmBody'), nameIn=$q('.pmNameIn input'), search=$q('.pmSearch input'); $q('.pmSort').value=sort;
+  const setMode=m=>{ if(m==='save'&&!S.src) m='open'; mode=m; ov.classList.toggle('saveMode',m==='save'); ov.querySelectorAll('.pmTabs button').forEach(b=>{ b.classList.toggle('on',b.dataset.m===m); if(b.dataset.m==='save') b.disabled=!S.src; });
+    $q('.pmGo').textContent=m==='save'?'Speichern':'Öffnen'; if(m==='save'&&!nameIn.value) nameIn.value=S.project?pmBase(S.project.name):safeBase(S.src.name); updGo(); if(m==='save') setTimeout(()=>{ nameIn.focus(); nameIn.select(); },0); };
+  const fin=v=>{ if(!ov.isConnected) return; removeEventListener('keydown',kd,true); ov.remove(); pmOpenState=null; requestUI('top'); resolve(v); };
+  const updGo=()=>{ $q('.pmGo').disabled=!(st0&&st0.s==='ready'&&!busy&&(mode==='save'?!!pmCleanName(nameIn.value):!!sel)); };
+  const sorted=()=>{ const f=files.filter(x=>!q||pmBase(x.name).toLowerCase().includes(q)||String((thumbs.get(x.name+'|'+x.mtime)||{}).info||'').toLowerCase().includes(q));
+    f.sort(sort==='name'?(a,b)=>a.name.localeCompare(b.name,'de',{numeric:true}):sort==='size'?(a,b)=>b.size-a.size:(a,b)=>b.mtime-a.mtime); return f; };
+  const thumbHtml=f=>{ const t=thumbs.get(f.name+'|'+f.mtime); return t&&t.src?`<img src="${t.src}" alt="">`:`<svg class="pmPh" viewBox="0 0 48 36"><rect x="1" y="1" width="46" height="34" rx="3"/><path d="M8 27h14V12M8 20h7v-8"/><circle cx="22" cy="10" r="2.5"/></svg>`; };
+  const infoText=f=>{ const t=thumbs.get(f.name+'|'+f.mtime); return t&&t.info||''; };
+  const renderSide=()=>{
+    const dirEl=$q('.pmDir'); dirEl.textContent=pmBackend?pmBackend.label:(st0&&st0.s==='perm'&&st0.name?st0.name:'Kein Ordner gewählt'); dirEl.title=dirEl.textContent; dirEl.classList.toggle('none',!pmBackend);
+    $q('[data-a="pick"]').disabled=!(st0&&st0.s!=='none');
+    $q('.pmSideFoot').textContent=st0&&st0.s!=='none'?'Direkter Zugriff auf den Projektordner':'Ohne Ordnerzugriff – Projekte als Datei';
+    const rec=pmLS.get('hp.recent',[]).filter(r=>pmBackend&&r.key===pmBackend.key).slice(0,6);
+    $q('.pmRecent').innerHTML=rec.length?rec.map(r=>`<button type="button" class="pmRecItem${pmCurIs(r.name)?' cur':''}" data-r="${esc(r.name)}" title="${esc(r.name)}"><span>${esc(pmBase(r.name))}</span><small>${pmFmtDate(r.t)}</small></button>`).join(''):'<div class="pmMuted">Noch keine</div>';
+  };
+  const notice=(title,text,btns)=>{ body.innerHTML=`<div class="pmNotice"><svg viewBox="0 0 48 48"><path d="M6 15a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><path d="M18 27h12M24 21v12"/></svg><h3>${esc(title)}</h3><p>${esc(text)}</p><div>${btns.map(b=>`<button type="button" data-a="${b.a}" class="${b.cls||''}">${esc(b.label)}</button>`).join('')}</div></div>`; };
+  const renderBody=()=>{ renderSide(); updGo(); const s=st0; if(!s) return;
+    if(s.s==='none'){ notice('Kein direkter Ordnerzugriff','Für einen Projektordner mit echtem Dateizugriff Handplanung als App installieren oder die HTML-Datei direkt in Chrome oder Edge öffnen. Hier kannst du Projekte als Datei öffnen und herunterladen.',
+      [{a:'import',label:'Projektdatei öffnen …',cls:mode==='open'?'primary':''}].concat(S.src?[{a:'download',label:'Als Datei speichern',cls:mode==='save'?'primary':''}]:[])); return; }
+    if(s.s==='perm'){ notice('Zugriff auf den Projektordner erlauben',`Der Browser fragt nach jedem Neustart einmal nach, ob Handplanung den Ordner „${s.name||'Projekte'}“ lesen und darin speichern darf.`,[{a:'perm',label:'Zugriff erlauben',cls:'primary'},{a:'pick',label:'Anderen Ordner wählen …'}]); return; }
+    if(s.s==='nodir'){ notice('Projektordner festlegen','Wähle einen Ordner. Alle Handplanung-Projekte darin (.handplanung) erscheinen hier – neue Projekte werden dort gespeichert.',[{a:'pick',label:'Ordner wählen …',cls:'primary'}]); return; }
+    const f=sorted(); ov.classList.toggle('listView',view==='list'); ov.querySelectorAll('.pmView button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+    if(!files.length){ body.innerHTML=`<div class="pmNotice small"><h3>Noch keine Projekte in diesem Ordner</h3><p>${mode==='save'?'Gib unten einen Namen ein und speichere das erste Projekt.':'Lade eine Zeichnung, bearbeite sie und speichere sie hier als Projekt – oder wähle einen anderen Ordner.'}</p></div>`; return; }
+    if(!f.length){ body.innerHTML=`<div class="pmNotice small"><h3>Keine Treffer</h3><p>Kein Projekt enthält „${esc(q)}“.</p></div>`; return; }
+    body.innerHTML=(view==='list'?'<div class="pmListHead"><span></span><span>Name</span><span>Zeichnung</span><span>Geändert</span><span>Größe</span><span></span></div>':'')+`<div class="pmGrid">${f.map(x=>{ const t=thumbs.get(x.name+'|'+x.mtime), bad=t&&t.bad;
+      return `<div class="pmCard${sel===x.name?' on':''}${bad?' bad':''}" data-n="${esc(x.name)}" tabindex="-1"><div class="pmTh">${thumbHtml(x)}${pmCurIs(x.name)?'<span class="pmBadge">Geöffnet</span>':''}</div><div class="pmMeta"><div class="pmName" title="${esc(x.name)}">${esc(pmBase(x.name))}${/\.json$/i.test(x.name)?'<em>.json</em>':''}</div><div class="pmInfo">${esc(infoText(x))}</div><div class="pmDate">${pmFmtDate(x.mtime)}</div><div class="pmSize">${pmFmtSize(x.size)}</div></div><button type="button" class="pmMore" data-more title="Weitere Aktionen">⋯</button></div>`; }).join('')}</div>`;
+    const on=body.querySelector('.pmCard.on'); if(on) on.scrollIntoView({block:'nearest'}); };
+  // Vorschaubild und Angaben stehen am Dateianfang – nur dieser Teil wird gelesen
+  const loadThumbs=async()=>{ const todo=files.filter(f=>!thumbs.has(f.name+'|'+f.mtime)); let i=0;
+    const one=async f=>{ const k=f.name+'|'+f.mtime; try{ const t=await pmBackend.head(f.name), m=t.match(/"thumb"\s*:\s*"(data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/=]+)"/), inf=t.match(/"info"\s*:\s*(\{[^{}]*\})/);
+        let info=''; if(inf){ try{ const o=JSON.parse(inf[1]); info=[o.drawing,o.pages>1?o.pages+' Seiten':''].filter(Boolean).join(' · '); }catch{} }
+        thumbs.set(k,{src:m?m[1]:null,info,bad:!/"app"\s*:\s*"Handplanung"/.test(t)}); }catch{ thumbs.set(k,{src:null,info:'',bad:true}); }
+      const c=body.querySelector(`.pmCard[data-n="${CSS.escape(f.name)}"]`); if(c){ const t=thumbs.get(k); c.querySelector('.pmTh').firstElementChild.outerHTML=thumbHtml(f); c.querySelector('.pmInfo').textContent=t.info; c.classList.toggle('bad',!!t.bad); } };
+    await Promise.all([0,1,2].map(async()=>{ while(i<todo.length&&ov.isConnected) await one(todo[i++]); })); };
+  const refresh=async()=>{ st0=await pmStatus();
+    if(st0.s==='ready'){ body.innerHTML='<div class="pmNotice small"><p>Lade Projekte …</p></div>';
+      try{ files=await pmBackend.list(); }catch(e){ files=[]; notice('Ordner nicht lesbar',String(e&&e.message||e),[{a:'pick',label:'Anderen Ordner wählen …',cls:'primary'}]); renderSide(); return; }
+      if(sel&&!files.some(f=>f.name===sel)) sel=null; }
+    renderBody(); if(st0.s==='ready') loadThumbs();
+    $q('.pmStat').textContent=st0.s==='ready'?files.length+(files.length===1?' Projekt':' Projekte'):''; };
+  const doOpen=async name=>{ if(!name||busy) return; if(!(await pmConfirmDiscard('Projekt wird geöffnet'))) return;
+    busy=true; updGo(); $q('.pmStat').textContent='Öffne „'+pmBase(name)+'“ …';
+    try{ const fh=await pmBackend.file(name), ok=await openProject(await fh.getFile(),fh,{noGuard:true}); if(ok){ S.project.where=pmBackend.key; pmRecentAdd(name); fin(true); } }
+    catch(e){ await pmWarn('Projekt konnte nicht geöffnet werden',pmBase(name)+': '+(e&&e.message||e)); }
+    finally{ busy=false; if(ov.isConnected){ updGo(); $q('.pmStat').textContent=files.length+(files.length===1?' Projekt':' Projekte'); } } };
+  const doSave=async()=>{ if(busy) return; const n=pmCleanName(nameIn.value); if(!n) return; busy=true; updGo();
+    try{ if(!pmCurIs(n)&&await pmBackend.exists(n)){ const r=await pmAsk({title:`„${pmBase(n)}“ ersetzen?`,text:'Im Projektordner gibt es bereits ein Projekt mit diesem Namen.',icon:'warn',buttons:[{k:'ok',label:'Ersetzen',cls:'danger',def:true},{k:'cancel',label:'Abbrechen'}]}); if(r.k!=='ok') return; }
+      await pmWriteCurrent(n); fin(true); }
+    catch(e){ pmWarn('Speichern fehlgeschlagen',String(e&&e.message||e)); }
+    finally{ busy=false; if(ov.isConnected) updGo(); } };
+  const doRename=async name=>{ const r=await pmAsk({title:'Projekt umbenennen',input:pmBase(name),suffix:PROJECT_EXT,buttons:[{k:'ok',label:'Umbenennen',cls:'primary',def:true},{k:'cancel',label:'Abbrechen'}]}), n=r.k==='ok'&&pmCleanName(r.v);
+    if(!n||n===name) return; if(await pmBackend.exists(n)){ pmToast('Es gibt bereits ein Projekt „'+pmBase(n)+'“'); return; }
+    try{ const cur=pmCurIs(name), fh=await pmBackend.rename(name,n); if(cur){ S.project={...S.project,name:n,handle:fh}; requestUI('top'); }
+      const rc=pmLS.get('hp.recent',[]); rc.forEach(x=>{ if(x.key===pmBackend.key&&x.name===name) x.name=n; }); pmLS.set('hp.recent',rc); sel=n; refresh(); }
+    catch(e){ pmToast('Umbenennen fehlgeschlagen: '+(e&&e.message||e)); } };
+  const doDup=async name=>{ const b=pmBase(name); let n, i=1; do{ n=pmCleanName(b+(i===1?' – Kopie':' – Kopie '+i)); i++; }while(await pmBackend.exists(n));
+    try{ await pmBackend.copy(name,n); sel=n; refresh(); }catch(e){ pmToast('Duplizieren fehlgeschlagen: '+(e&&e.message||e)); } };
+  const doDel=async name=>{ const r=await pmAsk({title:`„${pmBase(name)}“ löschen?`,text:'Die Projektdatei wird endgültig aus dem Ordner gelöscht.',icon:'warn',buttons:[{k:'ok',label:'Löschen',cls:'danger',def:true},{k:'cancel',label:'Abbrechen'}]}); if(r.k!=='ok') return;
+    try{ await pmBackend.remove(name); if(pmCurIs(name)){ S.project=null; S.dirty=!!S.src; requestUI('top'); } if(sel===name) sel=null; refresh(); }
+    catch(e){ pmToast('Löschen fehlgeschlagen: '+(e&&e.message||e)); } };
+  const menu=(name,x,y)=>{ ov.querySelectorAll('.pmMenu').forEach(m=>m.remove()); const m=document.createElement('div'); m.className='pmMenu';
+    m.innerHTML=[['open','Öffnen'],['rename','Umbenennen …'],['dup','Duplizieren'],['sep'],['del','Löschen']].map(i=>i[0]==='sep'?'<hr>':`<button type="button" data-mi="${i[0]}" class="${i[0]==='del'?'danger':''}">${i[1]}</button>`).join('');
+    ov.appendChild(m); m.style.left=Math.min(x,innerWidth-m.offsetWidth-8)+'px'; m.style.top=Math.min(y,innerHeight-m.offsetHeight-8)+'px';
+    m.onclick=e=>{ const b=e.target.closest('[data-mi]'); if(!b) return; m.remove(); const k=b.dataset.mi; if(k==='open') doOpen(name); else if(k==='rename') doRename(name); else if(k==='dup') doDup(name); else if(k==='del') doDel(name); }; };
+  const select=n=>{ sel=n; body.querySelectorAll('.pmCard').forEach(c=>c.classList.toggle('on',c.dataset.n===n)); if(mode==='save'&&n) nameIn.value=pmBase(n); updGo(); };
+  ov.addEventListener('pointerdown',e=>{ if(!e.target.closest('.pmMenu')) ov.querySelectorAll('.pmMenu').forEach(m=>m.remove()); if(e.target===ov) fin(false); });
+  ov.addEventListener('click',async e=>{ const a=e.target.closest('[data-a]'), c=e.target.closest('.pmCard'), tab=e.target.closest('[data-m]'), v=e.target.closest('[data-v]'), rc=e.target.closest('[data-r]');
+    if(e.target.closest('[data-more]')&&c){ const r=e.target.getBoundingClientRect(); select(c.dataset.n); menu(c.dataset.n,r.left,r.bottom+4); return; }
+    if(c){ select(c.dataset.n); return; } if(tab){ setMode(tab.dataset.m); renderBody(); return; }
+    if(v){ view=v.dataset.v; pmLS.set('hp.pmView',view); renderBody(); return; } if(rc){ doOpen(rc.dataset.r); return; } if(!a) return;
+    const k=a.dataset.a;
+    if(k==='close') fin(false);
+    else if(k==='refresh') refresh();
+    else if(k==='go'){ mode==='save'?doSave():doOpen(sel); }
+    else if(k==='new'){ fin(false); el.fileInput.click(); }                    // Zeichnung laden fragt selbst nach ungespeicherten Änderungen
+    else if(k==='import'){ fin(false); pickProject(true); }
+    else if(k==='download'){ fin(await saveProject(true,true)); }
+    else if(k==='pick'){ if(await pmPickFolder()) sel=null; refresh(); }
+    else if(k==='perm'){ await pmRequestPerm(); refresh(); } });
+  ov.addEventListener('dblclick',e=>{ const c=e.target.closest('.pmCard'); if(!c||e.target.closest('[data-more]')) return; if(mode==='save'){ select(c.dataset.n); doSave(); } else doOpen(c.dataset.n); });
+  ov.addEventListener('contextmenu',e=>{ const c=e.target.closest('.pmCard'); e.preventDefault(); if(!c) return; select(c.dataset.n); menu(c.dataset.n,e.clientX,e.clientY); });
+  search.oninput=()=>{ q=search.value.trim().toLowerCase(); renderBody(); };
+  $q('.pmSort').onchange=e=>{ sort=e.target.value; pmLS.set('hp.pmSort',sort); renderBody(); };
+  nameIn.oninput=()=>{ const n=pmCleanName(nameIn.value); sel=files.some(f=>f.name===n)?n:null; body.querySelectorAll('.pmCard').forEach(c=>c.classList.toggle('on',c.dataset.n===sel)); updGo(); };
+  const kd=e=>{ if(document.querySelector('.pmAskOv')||el.dialog.classList.contains('open')) return;
+    const inInput=e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT');
+    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); const m=ov.querySelector('.pmMenu'); if(m) m.remove(); else fin(false); return; }
+    if(e.key==='Enter'&&(!inInput||e.target===nameIn)){ e.preventDefault(); e.stopPropagation(); if(mode==='save') doSave(); else if(sel) doOpen(sel); return; }
+    if(!inInput&&sel&&st0&&st0.s==='ready'){ if(e.key==='Delete'){ e.preventDefault(); e.stopPropagation(); doDel(sel); return; } if(e.key==='F2'){ e.preventDefault(); e.stopPropagation(); doRename(sel); return; } }
+    if(!inInput&&['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)&&st0&&st0.s==='ready'){ e.preventDefault(); e.stopPropagation();
+      const cards=[...body.querySelectorAll('.pmCard')]; if(!cards.length) return; let i=cards.findIndex(c=>c.dataset.n===sel), cols=1;
+      if(view==='grid'&&cards.length>1){ const t0=cards[0].offsetTop; cols=cards.filter(c=>c.offsetTop===t0).length||1; }
+      const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:e.key==='ArrowDown'?cols:-cols; i=i<0?0:Math.max(0,Math.min(cards.length-1,i+d)); select(cards[i].dataset.n); cards[i].scrollIntoView({block:'nearest'}); return; }
+    if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='f'){ e.preventDefault(); e.stopPropagation(); search.focus(); return; }
+    if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='o'){ e.preventDefault(); e.stopPropagation(); return; }
+    e.stopPropagation(); };
+  addEventListener('keydown',kd,true);
+  pmOpenState={setMode:m=>{ setMode(m); renderBody(); }}; setMode(mode); refresh();
+}); }
+// Projekt öffnen: Projekte-Manager; asFile = einzelne Projektdatei über den Dateidialog
+async function pickProject(asFile=false){
+  if(!asFile){ openProjectManager('open'); return; }
   if(typeof window.showOpenFilePicker==='function'){
     try{ const [h]=await window.showOpenFilePicker({types:[{description:'Handplanung-Projekt',accept:{'application/json':[PROJECT_EXT,'.json']}}]}); if(h) await openProject(await h.getFile(),h); return; }
     catch(e){ if(e&&e.name==='AbortError') return; }
   }
   el.projInput.click();
 }
-async function openProject(file,handle=null){
+async function openProject(file,handle=null,{noGuard=false}={}){
   let data;
   try{ data=JSON.parse(await file.text()); }catch{ data=null; }
-  if(!data||data.app!=='Handplanung'||!data.source||!data.source.data){ toast('„'+file.name+'“ ist kein Handplanung-Projekt.','warn'); return; }
-  if((data.format||1)>PROJECT_FORMAT){ toast('Das Projekt stammt aus einer neueren Version von Handplanung.','warn'); return; }
-  if(!(await guardUnsaved('öffnen'))) return;
+  const fail=t=>{ if(pmOpenState) pmWarn('Projekt konnte nicht geöffnet werden',t); else toast(t,'warn'); return false; };
+  if(!data||data.app!=='Handplanung'||!data.source||!data.source.data) return fail('„'+file.name+'“ ist kein Handplanung-Projekt.');
+  if((data.format||1)>PROJECT_FORMAT) return fail('Das Projekt stammt aus einer neueren Version von Handplanung.');
+  if(!noGuard&&!(await guardUnsaved('öffnen'))) return false;
   setBusy('Projekt wird geöffnet …');
   try{
     const type=data.source.type; if(!['pdf','png','jpeg'].includes(type)) throw new Error('unbekannter Zeichnungstyp');
@@ -2174,8 +2498,8 @@ async function openProject(file,handle=null){
     S.origins=pick(data.origins,v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.y)); refreshPageOptions();
     S.project={name:file.name,handle};
     await showPage(clamp(data.page||1,1,src.pageCount));
-    toast('Projekt geöffnet: '+file.name);
-  }catch(err){ console.error(err); setBusy(null); toast('Projekt konnte nicht geöffnet werden: '+err.message,'warn'); }
+    toast('Projekt geöffnet: '+file.name); return true;
+  }catch(err){ console.error(err); setBusy(null); return fail('Projekt konnte nicht geöffnet werden: '+err.message); }
 }
 let pageToken=0;
 async function showPage(n){
@@ -2510,7 +2834,7 @@ el.btnProjOpen.onclick=()=>pickProject();
 $('btnProjOpen2').onclick=()=>pickProject();
 el.projInput.onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) openProject(f); };
 el.btnSave.title='Projekt speichern ('+MODK+'S) – mit ⇧ unter neuem Namen speichern';
-el.btnProjOpen.title='Gespeichertes Projekt öffnen und weiterbearbeiten ('+MODK+'O)';
+el.btnProjOpen.title='Projekte-Manager: Projekte im Projektordner öffnen, umbenennen, duplizieren ('+MODK+'O)';
 el.btnExport.title='Plan mit Markierungen als PDF bzw. Bild exportieren ('+MODK+'E)';
 el.btnUndo.onclick=()=>undo();
 el.btnRedo.onclick=()=>redo();
@@ -2567,7 +2891,7 @@ el.stage.addEventListener('drop',async ev=>{
 // Beim Kopieren von Markierungen landet eine Kennung in der Zwischenablage, damit ein älterer Screenshot nicht gewinnt.
 const CLIP_MARK='handplanung:markierungen';
 let pendingCopy=0, pendingPaste=0;
-function editingText(){ const t=(document.activeElement&&document.activeElement.tagName)||''; return ['INPUT','SELECT','TEXTAREA'].includes(t)||promptOpen()||!!dialogResolve; }
+function editingText(){ const t=(document.activeElement&&document.activeElement.tagName)||''; return ['INPUT','SELECT','TEXTAREA'].includes(t)||promptOpen()||!!dialogResolve||!!pmOpenState||!!document.querySelector('.pmAskOv'); }
 function writeClipMark(){ try{ navigator.clipboard&&navigator.clipboard.writeText(CLIP_MARK).catch(()=>{}); }catch{} }
 document.addEventListener('copy',ev=>{
   if(editingText()||!S.src) return;

@@ -1,5 +1,5 @@
-// Handplanung – Service Worker (Version 20, Build 18388c452b)
-const CACHE='handplanung-18388c452b';
+// Handplanung – Service Worker (Version 21, Build d6a048656f)
+const CACHE='handplanung-d6a048656f';
 const CORE=["./", "index.html", "manifest.webmanifest", "lib/pdf.min.mjs", "lib/pdf.worker.min.mjs", "lib/pdf-lib.min.js", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/favicon-32.png"];
 const FONTS=["https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css", "https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/500.css", "https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css"];
 self.addEventListener('install',ev=>{

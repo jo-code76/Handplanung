@@ -1,4 +1,4 @@
-Handplanung 20 – installierbare App (PWA)
+Handplanung 21 – installierbare App (PWA)
 
 Inhalt dieses Ordners komplett auf einen HTTPS-Webspace hochladen (z. B. GitHub Pages),
 die Adresse in Microsoft Edge oder Google Chrome öffnen und dort „App installieren“ wählen.
